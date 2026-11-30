@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a0f" />
+    <title>Calculadora</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="calculator" aria-label="Calculadora">
+      <div class="display-wrap">
+        <div id="expression" class="expression" aria-live="polite"></div>
+        <input id="display" class="display" value="0" aria-label="Resultado" readonly />
+      </div>
+
+      <div class="memory-row">
+        <button class="memory" data-action="memory-clear">MC</button>
+        <button class="memory" data-action="memory-recall">MR</button>
+        <button class="memory" data-action="memory-add">M+</button>
+        <button class="memory" data-action="memory-subtract">M−</button>
+        <button class="memory" data-action="toggle-sign">±</button>
+      </div>
+
+      <div class="keys">
+        <button class="key utility" data-action="clear">AC</button>
+        <button class="key utility" data-action="backspace" aria-label="Apagar">⌫</button>
+        <button class="key utility" data-action="percent">%</button>
+        <button class="key operator" data-value="/">÷</button>
+
+        <button class="key" data-value="7">7</button>
+        <button class="key" data-value="8">8</button>
+        <button class="key" data-value="9">9</button>
+        <button class="key operator" data-value="*">×</button>
+
+        <button class="key" data-value="4">4</button>
+        <button class="key" data-value="5">5</button>
+        <button class="key" data-value="6">6</button>
+        <button class="key operator" data-value="-">−</button>
+
+        <button class="key" data-value="1">1</button>
+        <button class="key" data-value="2">2</button>
+        <button class="key" data-value="3">3</button>
+        <button class="key operator" data-value="+">+</button>
+
+        <button class="key zero" data-value="0">0</button>
+        <button class="key" data-value=".">.</button>
+        <button class="key equals" data-action="equals">=</button>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

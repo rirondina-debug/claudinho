@@ -111,7 +111,7 @@
 - **Status:** `orçamento → aprovado → em serviço → aguardando peça → pronto → entregue`, além de `cancelado` (com motivo).
 - **Orçamento:** pode ser enviado por WhatsApp ou impresso. O cliente aprova e o sistema registra quem aprovou, quando e por qual meio (presencial, WhatsApp ou telefone).
 - **Totais:** mão de obra, peças, desconto e total. O sistema calcula sozinho a parte de serviço e a parte de comércio.
-- **Impressão da OS ou recibo:** dados da oficina, cliente, veículo, itens, garantia, campo para assinatura e Pix copia e cola.
+- **Impressão da OS ou recibo:** dados da oficina, cliente, veículo, itens, garantia, campo para assinatura e Pix copia e cola. **Segue o layout do documento que a oficina já usa hoje** (ver 6.7), para o cliente reconhecer o padrão.
 - **Entrega:** km de saída e data. A partir daí a OS fica **travada**. Para alterar, é preciso reabrir com motivo, e isso fica no histórico.
 - **Numeração sequencial** da OS (nº 0001, 0002…).
 
@@ -285,6 +285,25 @@ ss -tlnp | awk 'NR==1 || /:80 |:443 |:5432 /'
 2. Na VPS: `git pull` e `docker compose up -d --build`. No começo, com um passo a passo para você rodar.
 3. **Depois:** deploy automático pelo GitHub Actions, que exige cadastrar uma chave SSH de deploy nos *secrets* do GitHub. Faço o passo a passo com você, sem a chave passar pelo chat.
 
+### 6.7 Identidade visual
+Baseada no cabeçalho do documento que a oficina usa hoje:
+
+```
+        O F I C I N A   D O          ← preto, letras espaçadas
+         M I N E I R O                ← preto, bem grande, fonte condensada e pesada
+  [  M E C Â N I C A   E M   G E R A L  ]  ← faixa vermelha, letras brancas espaçadas
+```
+
+| Elemento | Proposta |
+|---|---|
+| **Cores** | Preto `#141414` (texto e títulos), **vermelho da faixa** `#A3302B` (botões principais, alertas e destaques), branco (fundo) e cinzas neutros para bordas e textos de apoio. |
+| **Fonte dos títulos** | Condensada e pesada, parecida com o logo: **Anton** ou **Oswald** (gratuitas). |
+| **Fonte do texto** | Sem serifa e fácil de ler no celular, como **Inter** ou a fonte do próprio sistema. |
+| **Logo** | Recriado em **SVG** (vetor), nítido em qualquer tamanho. É usado no topo do sistema, na tela de login, na OS impressa e no ícone do app no celular. |
+| **Estilo** | Claro e direto, com botões grandes, pensado para quem usa o celular com a mão suja de graxa. Vermelho só onde importa. |
+
+❓ Para a OS impressa ficar igual à de hoje, falta o **documento atual completo**, de preferência o arquivo original em Word, Excel ou PDF, ou uma foto inteira e reta. Se existir o **arquivo do logo** em alta qualidade, ele também ajuda.
+
 ---
 
 ## 7. Ordem de desenvolvimento (etapas)
@@ -333,5 +352,6 @@ Ao fim da etapa 3, a oficina **já pode usar o sistema no dia a dia**, para abri
 - [ ] ❓ **Destino do backup externo** (seção 6.3).
 - [ ] ❓ **Onde fica o código**: neste repositório, substituindo a calculadora, ou em repositório novo?
 - [ ] ❓ **Dados existentes**: planilha ou caderno com clientes, veículos e peças para importar?
-- [ ] ❓ **Identidade visual**: cores ou logo da oficina, se houver.
+- [x] **Identidade visual**: preto, vermelho e branco, com base no logo atual (seção 6.7).
+- [ ] ❓ **Documento atual da OS completo** e arquivo do logo, se houver (seção 6.7).
 - [ ] Conferir o limite anual e o valor do DAS de 2027.

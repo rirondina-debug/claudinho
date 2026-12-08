@@ -1,0 +1,17 @@
+{
+  "name": "oficina-do-mineiro-identidade",
+  "private": true,
+  "description": "Logo e modelo de OS em PDF da Oficina do Mineiro",
+  "scripts": {
+    "logo": "node gerar-logo.js",
+    "os": "node gerar-os-modelo.js"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/oswald": "^5.3.1",
+    "opentype.js": "^2.0.0",
+    "pdfkit": "^0.21.0",
+    "svg-to-pdfkit": "^0.1.8"
+  }
+}

@@ -17,6 +17,17 @@
 5. Controlar as peças em estoque.
 6. Não perder prazo: DAS mensal, Relatório Mensal de Receitas Brutas e DASN-SIMEI anual.
 
+### 1.1 Regra número 1: ser simples de usar
+O sistema é para usar **no balcão e no pátio da oficina**, muitas vezes no celular e com pressa. Toda tela segue estas regras:
+- **Linguagem da oficina, não de contador.** "Dinheiro que entrou", "quem está devendo", "carro pronto". A parte fiscal (limite, DAS, relatório mensal) é calculada **sozinha, em segundo plano**, e só aparece quando precisa de atenção.
+- **Tarefas do dia em até 3 toques:** abrir OS, achar um carro pela placa, receber um pagamento, mandar a OS pelo WhatsApp.
+- **Começa pela placa.** Digitou a placa, o sistema já traz o cliente e o histórico do carro.
+- **Só o essencial é obrigatório.** Para abrir uma OS bastam placa, nome e telefone. O resto pode ser preenchido depois.
+- **Campos já preenchidos** com data de hoje, preço padrão do serviço e última forma de pagamento.
+- **Botões grandes**, um botão principal por tela (em vermelho) e nada de menus escondidos.
+- **Errou? Dá para desfazer.** Nada é apagado de vez sem confirmação.
+- **Teste prático:** antes de cada etapa ser dada como pronta, alguém da oficina usa sem explicação. Se travar, a tela é simplificada.
+
 **Decisões já tomadas:**
 
 | Tema | Decisão |
@@ -111,7 +122,7 @@
 - **Status:** `orçamento → aprovado → em serviço → aguardando peça → pronto → entregue`, além de `cancelado` (com motivo).
 - **Orçamento:** pode ser enviado por WhatsApp ou impresso. O cliente aprova e o sistema registra quem aprovou, quando e por qual meio (presencial, WhatsApp ou telefone).
 - **Totais:** mão de obra, peças, desconto e total. O sistema calcula sozinho a parte de serviço e a parte de comércio.
-- **Impressão da OS ou recibo:** dados da oficina, cliente, veículo, itens, garantia, campo para assinatura e Pix copia e cola. **Segue o layout do documento que a oficina já usa hoje** (ver 6.7), para o cliente reconhecer o padrão.
+- **OS em PDF:** o sistema gera o PDF direto. Ele pode ser **baixado, impresso ou enviado pelo WhatsApp** com um toque e traz dados da oficina, cliente, veículo, itens, totais, Pix, garantia e assinaturas. O mesmo modelo serve para **orçamento** (antes da aprovação) e **OS final** (na entrega). Modelo pronto em `identidade/os-modelo.pdf`.
 - **Entrega:** km de saída e data. A partir daí a OS fica **travada**. Para alterar, é preciso reabrir com motivo, e isso fica no histórico.
 - **Numeração sequencial** da OS (nº 0001, 0002…).
 
@@ -236,6 +247,7 @@ historico                  id, tabela, registro_id, acao, dados_antes, dados_dep
 | Servidor | **Node.js (versão LTS) + Fastify** | Fastify já valida os dados que chegam e é rápido e leve. |
 | Banco | **PostgreSQL** (contêiner próprio) | SQL completo para somas e relatórios e transações seguras. |
 | Acesso ao banco | Biblioteca `pg` com SQL escrito à mão e *migrations* em arquivos `.sql` | Sem ORM pesado e com relatórios em SQL direto. |
+| PDF da OS | **PDFKit**, gerado no servidor | Leve (não precisa de navegador na VPS), com o mesmo resultado em qualquer aparelho e as fontes do logo embutidas. Base já pronta em `identidade/gerar-os-modelo.js`. |
 | Empacotamento | **Docker Compose** (app + banco) | Fica isolado dos outros serviços da VPS e é fácil de atualizar e de voltar à versão anterior. |
 | Celular | **PWA** | Dá para "instalar" na tela inicial do celular. |
 
@@ -299,10 +311,10 @@ Baseada no cabeçalho do documento que a oficina usa hoje:
 | **Cores** | Preto `#141414` (texto e títulos), **vermelho da faixa** `#A3302B` (botões principais, alertas e destaques), branco (fundo) e cinzas neutros para bordas e textos de apoio. |
 | **Fonte dos títulos** | Condensada e pesada, parecida com o logo: **Anton** ou **Oswald** (gratuitas). |
 | **Fonte do texto** | Sem serifa e fácil de ler no celular, como **Inter** ou a fonte do próprio sistema. |
-| **Logo** | Recriado em **SVG** (vetor), nítido em qualquer tamanho. É usado no topo do sistema, na tela de login, na OS impressa e no ícone do app no celular. |
+| **Logo** | ✅ **Criado** em SVG (vetor), com as fontes Anton e Oswald convertidas em contornos: `identidade/logo.svg` (fundo claro), `logo-negativo.svg` (fundo escuro) e `icone.svg` (app no celular e aba do navegador). Para regerar: `cd identidade && npm install && npm run logo`. |
 | **Estilo** | Claro e direto, com botões grandes, pensado para quem usa o celular com a mão suja de graxa. Vermelho só onde importa. |
 
-❓ Para a OS impressa ficar igual à de hoje, falta o **documento atual completo**, de preferência o arquivo original em Word, Excel ou PDF, ou uma foto inteira e reta. Se existir o **arquivo do logo** em alta qualidade, ele também ajuda.
+**OS em PDF:** modelo pronto, com dados fictícios, em `identidade/os-modelo.pdf`. Para regerar: `npm run os`.
 
 ---
 
@@ -353,5 +365,6 @@ Ao fim da etapa 3, a oficina **já pode usar o sistema no dia a dia**, para abri
 - [ ] ❓ **Onde fica o código**: neste repositório, substituindo a calculadora, ou em repositório novo?
 - [ ] ❓ **Dados existentes**: planilha ou caderno com clientes, veículos e peças para importar?
 - [x] **Identidade visual**: preto, vermelho e branco, com base no logo atual (seção 6.7).
-- [ ] ❓ **Documento atual da OS completo** e arquivo do logo, se houver (seção 6.7).
+- [x] **Logo** e **modelo da OS em PDF** criados (seção 6.7). Falta aprovar.
+- [ ] ❓ **Dados reais da oficina para a OS:** endereço completo, WhatsApp, CNPJ e chave Pix.
 - [ ] Conferir o limite anual e o valor do DAS de 2027.

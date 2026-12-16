@@ -1,0 +1,13 @@
+Roteiro da narração (voz sintética Piper pt_BR faber) com o tempo de cada fala
+
+0:00.3  Fechou a energia solar? E agora, quanto tempo até a placa ligar?
+0:04.4  Do contrato até a energia chegando, são cinco etapas.
+0:07.9  Primeira: a visita. A gente mede o telhado, vê a sombra e confere o padrão de entrada.
+0:13.6  Segunda: o projeto. O engenheiro eletricista calcula, desenha e assina a ART.
+0:19.2  Terceira: o pedido. A Elektro ou a CPFL tem até quinze dias pra analisar, ou trinta, se precisar de obra na rede.
+0:26.7  Quarta: a instalação. Estrutura, placas e inversor no lugar. Mas ainda desligado.
+0:32.5  Quinta: a vistoria. A distribuidora confere tudo, troca o medidor, e só aí o sistema é ligado.
+0:38.6  Somando tudo, o comum é de um a dois meses.
+0:41.7  Se faltar documento, ou precisar de obra na rede, demora mais.
+0:45.9  Por isso: projeto bem feito e papelada certa desde o começo.
+0:49.7  Quer começar a sua? Manda a foto da conta de luz no WhatsApp da Solarium.

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Archivo,sans-serif;color:#fff;
+  background:linear-gradient(180deg,#081326 0%,#0E2348 52%,#163463 72%,#0B6B43 72%,#0A5A39 100%)}
+.cap{position:absolute;left:60px;width:960px;text-align:center;top:250px}
+.small{font-size:50px;font-weight:700;line-height:1.15;text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.bigrow{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.big{display:inline-block;font-size:104px;font-weight:900;font-stretch:125%;line-height:1;padding:8px 22px 14px;background:#FFC20E;color:#081326;transform-origin:50% 60%}
+.tracker{position:absolute;left:40px;width:1000px;top:1420px;display:flex;gap:14px;justify-content:center}
+.chip{width:186px;height:132px;border-radius:22px;background:#13284D;border:4px solid #2A3F66;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative}
+.chip .n{font-size:40px;font-weight:900;font-stretch:125%;color:#8FA3C4}
+.chip .l{font-size:22px;font-weight:800;letter-spacing:.04em;color:#C9D4E6}
+.chip .ok{position:absolute;top:-16px;right:-12px;width:44px;height:44px;border-radius:50%;background:#18B26B;border:4px solid #081326;display:flex;align-items:center;justify-content:center}
+.card{position:absolute;border-radius:28px;background:#081326;border:4px solid #2A3F66}
+.tag{position:absolute;font-size:30px;font-weight:800;padding:10px 20px;border-radius:14px;white-space:nowrap}
+</style></head>
+<body>
+<div id="stage">
+<svg id="scene" viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0">
+  <defs>
+    <pattern id="stripes" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="24" height="24" fill="#E5484D"/><rect width="12" height="24" fill="#B3262B"/>
+    </pattern>
+  </defs>
+  <!-- sun -->
+  <g id="sun" transform="translate(120 880)">
+    <g id="rays"></g>
+    <circle r="72" fill="#FFC20E"/>
+  </g>
+  <!-- distant hills -->
+  <path d="M0 1382 Q 200 1330 400 1370 T 800 1360 T 1080 1350 V 1400 H0Z" fill="#0F7A4C" opacity=".6"/>
+  <!-- distributor building -->
+  <g id="dist" transform="translate(800 1120)" opacity="0">
+    <rect x="-150" y="-180" width="300" height="290" fill="#E9EEF5"/>
+    <rect x="-150" y="-226" width="300" height="56" fill="#0F5FD7"/>
+    <text x="0" y="-188" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="Archivo">DISTRIBUIDORA</text>
+    <rect x="-120" y="-140" width="70" height="56" fill="#9CC3F5"/><rect x="-35" y="-140" width="70" height="56" fill="#9CC3F5"/><rect x="50" y="-140" width="70" height="56" fill="#9CC3F5"/>
+    <rect x="-120" y="-60" width="70" height="56" fill="#9CC3F5"/><rect x="50" y="-60" width="70" height="56" fill="#9CC3F5"/>
+    <rect x="-35" y="-20" width="70" height="130" fill="#0F5FD7"/>
+    <g id="distcheck" opacity="0" transform="translate(150 -250)"><circle r="34" fill="#18B26B" stroke="#081326" stroke-width="6"/><path d="M-15 0 L-4 12 L17 -12" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <!-- house -->
+  <g id="house" transform="translate(540 1130)">
+    <ellipse cx="0" cy="118" rx="420" ry="34" fill="#000" opacity=".18"/>
+    <!-- pole + wire -->
+    <path id="wire" d="M300 -20 Q 360 -60 420 -150" stroke="#0A1222" stroke-width="7" fill="none"/>
+    <rect x="410" y="-170" width="20" height="290" fill="#5B6477"/>
+    <rect x="388" y="-170" width="64" height="14" fill="#5B6477"/>
+    <!-- walls -->
+    <rect x="-280" y="-40" width="560" height="160" fill="#F4EBDD"/>
+    <rect x="-280" y="96" width="560" height="24" fill="#1B3A6B"/>
+    <!-- roof -->
+    <polygon points="-320,-36 -230,-210 230,-210 320,-36" fill="#D9572B"/>
+    <polygon points="-320,-36 320,-36 312,-22 -312,-22" fill="#A63F1D"/>
+    <!-- panels -->
+    <g id="panels"></g>
+    <!-- door / windows -->
+    <rect x="-200" y="0" width="80" height="120" fill="#1B2A44"/>
+    <rect x="-70" y="10" width="200" height="70" fill="#9CC3F5" stroke="#1B3A6B" stroke-width="6"/>
+    <path d="M30 10 V80" stroke="#1B3A6B" stroke-width="6"/>
+    <!-- inverter -->
+    <g id="inverter" opacity="0"><rect x="160" y="2" width="56" height="74" rx="8" fill="#E9EEF5" stroke="#081326" stroke-width="4"/><rect x="172" y="16" width="32" height="16" fill="#18B26B"/></g>
+    <!-- meter box on wall/post -->
+    <rect x="300" y="-30" width="74" height="130" fill="#C9C2B3"/>
+    <g id="meterOld"><rect x="310" y="-14" width="54" height="70" rx="6" fill="#fff" stroke="#081326" stroke-width="4"/><circle cx="337" cy="20" r="16" fill="none" stroke="#081326" stroke-width="4"/><path d="M337 20 L346 10" stroke="#081326" stroke-width="4"/></g>
+    <g id="meterNew" opacity="0"><rect x="306" y="-18" width="62" height="78" rx="6" fill="#081326" stroke="#FFC20E" stroke-width="4"/><path d="M322 26 V0 M314 8 L322 0 L330 8" stroke="#18B26B" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M352 0 V26 M344 18 L352 26 L360 18" stroke="#FFC20E" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="314" y="36" width="46" height="14" fill="#18B26B"/></g>
+    <!-- measuring -->
+    <g id="measure" opacity="0">
+      <path d="M-226 -236 H226" stroke="#FFC20E" stroke-width="6" stroke-dasharray="18 12"/>
+      <path d="M-226 -252 V-220 M226 -252 V-220" stroke="#FFC20E" stroke-width="6"/>
+      <rect x="-80" y="-300" width="160" height="50" rx="12" fill="#FFC20E"/>
+      <text id="mtxt" x="0" y="-263" text-anchor="middle" font-size="32" font-weight="900" fill="#081326" font-family="Archivo">9,2 m</text>
+    </g>
+    <g id="mag" opacity="0"><circle r="44" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="10"/><path d="M32 32 L70 70" stroke="#fff" stroke-width="16" stroke-linecap="round"/></g>
+  </g>
+  <!-- flying document -->
+  <g id="doc" opacity="0"><rect x="-40" y="-52" width="80" height="104" rx="8" fill="#fff" stroke="#081326" stroke-width="4"/><path d="M-24 -28 H24 M-24 -10 H24 M-24 8 H12" stroke="#8FA3C4" stroke-width="6"/><circle cx="20" cy="32" r="12" fill="#FF8A00"/></g>
+  <!-- blueprint -->
+  <g id="blue" opacity="0" transform="translate(540 980)">
+    <rect x="-250" y="-170" width="500" height="340" rx="18" fill="#0F5FD7" stroke="#fff" stroke-width="6"/>
+    <g stroke="rgba(255,255,255,.18)" stroke-width="2" id="grid"></g>
+    <text x="-220" y="-122" font-size="34" font-weight="900" fill="#fff" font-family="Archivo">PROJETO ELÉTRICO</text>
+    <g id="bpPanels" stroke="#fff" stroke-width="4" fill="none"></g>
+    <path id="bpLine" d="M-60 90 H120 V40" stroke="#FFC20E" stroke-width="6" fill="none" stroke-dasharray="400" stroke-dashoffset="400"/>
+    <g id="stamp" opacity="0" transform="translate(170 100)"><circle r="62" fill="none" stroke="#FF8A00" stroke-width="10"/><text y="16" text-anchor="middle" font-size="46" font-weight="900" fill="#FF8A00" font-family="Archivo">ART</text></g>
+  </g>
+</svg>
+
+<div id="glow" style="position:absolute;inset:0;background:radial-gradient(circle at 540px 1080px,rgba(255,194,14,.35),rgba(255,194,14,0) 520px);opacity:0"></div>
+
+<div class="cap" id="cap"><div class="small" id="capSmall"></div><div class="bigrow" id="capBig"></div></div>
+
+<div id="tagOff" class="tag" style="left:680px;top:900px;background:#3A4A66;color:#fff;opacity:0">AINDA DESLIGADO</div>
+<div id="tagOn" class="tag" style="left:780px;top:900px;background:#18B26B;color:#fff;opacity:0">LIGADO ⚡</div>
+
+<div id="prazo" class="card" style="left:120px;top:660px;width:840px;height:150px;opacity:0;display:flex;align-items:center;justify-content:space-around">
+  <div style="text-align:center"><div style="font-size:72px;font-weight:900;font-stretch:125%;color:#FFC20E;line-height:1">até 15</div><div style="font-size:28px;font-weight:700;margin-top:6px">dias · sem obra na rede</div></div>
+  <div style="width:4px;height:100px;background:#2A3F66"></div>
+  <div style="text-align:center"><div style="font-size:72px;font-weight:900;font-stretch:125%;color:#FF8A00;line-height:1">até 30</div><div style="font-size:28px;font-weight:700;margin-top:6px">dias · com obra na rede</div></div>
+</div>
+
+<div class="tracker" id="tracker"></div>
+
+<div id="time" class="card" style="left:110px;top:600px;width:860px;height:190px;opacity:0;padding:30px 40px">
+  <div style="position:relative;height:34px;border-radius:17px;background:#1B2E52;overflow:hidden">
+    <div id="tfill" style="position:absolute;left:0;top:0;height:100%;width:0;display:flex"></div>
+    <div id="tdelay" style="position:absolute;top:0;height:100%;width:0;background:url(#);"></div>
+  </div>
+  <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:22px">
+    <div id="ttxt" style="font-size:76px;font-weight:900;font-stretch:125%;color:#FFC20E;line-height:1">1 A 2 MESES</div>
+    <div id="tnote" style="font-size:30px;font-weight:700;color:#C9D4E6">em média</div>
+  </div>
+</div>
+
+<div id="warn1" class="tag" style="left:210px;top:830px;background:#E5484D;color:#fff;opacity:0">✕ FALTA DOCUMENTO</div>
+<div id="warn2" class="tag" style="left:600px;top:830px;background:#E5484D;color:#fff;opacity:0">⚠ OBRA NA REDE</div>
+
+<div id="cta" style="position:absolute;inset:0;background:#081326;opacity:0;display:flex;flex-direction:column;align-items:center;padding-top:300px">
+  <img src="logo-solarium.png" style="width:560px;height:316px;object-fit:contain" alt="">
+  <div id="cta1" style="margin-top:60px;font-size:58px;font-weight:800;text-align:center;line-height:1.15;width:900px">Quer começar a sua?<br>Manda a foto da <span style="color:#FFC20E">conta de luz</span></div>
+  <div id="cta2" style="margin-top:46px;background:#FFC20E;color:#081326;border-radius:26px;padding:26px 46px;font-size:68px;font-weight:900;font-stretch:112%">(17) 99752-7607</div>
+  <div id="cta3" style="margin-top:44px;font-size:40px;font-weight:700;color:#C9D4E6">Segue <span style="color:#fff">@_solariumenergy</span> pra mais dicas</div>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const p=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eb=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const ei=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+
+// rays
+for(let i=0;i<12;i++){const a=i*30;el('rect',{x:-8,y:-118,width:16,height:34,rx:6,fill:'#FF8A00',transform:`rotate(${a})`},$('rays'))}
+// panels on roof: 2 rows x 5
+const panels=[];
+for(let r=0;r<2;r++)for(let c=0;c<5;c++){
+  const y=-196+r*80, x0=-208+ (1-r)*0 - r*36, w=80+r*7;
+  const x=x0+c*(w+6);
+  const g=el('g',{opacity:0},$('panels'));
+  el('rect',{x,y,width:w,height:70,fill:'#0F5FD7',stroke:'#fff','stroke-width':4},g);
+  el('path',{d:`M${x+w/2} ${y} V${y+70} M${x} ${y+35} H${x+w}`,stroke:'rgba(255,255,255,.35)','stroke-width':2},g);
+  panels.push({g,x:x+w/2,y:y+35});
+}
+// blueprint grid + panels
+for(let i=-240;i<=240;i+=40)el('path',{d:`M${i} -165 V165`},$('grid'));
+for(let j=-160;j<=160;j+=40)el('path',{d:`M-245 ${j} H245`},$('grid'));
+for(let r=0;r<2;r++)for(let c=0;c<4;c++)el('rect',{x:-200+c*70,y:-80+r*60,width:62,height:52},$('bpPanels'));
+// time fill segments
+const segColors=['#8FB8FF','#FF8A00','#B9A2FF','#FFC20E','#18B26B'];
+segColors.forEach(c=>{const d=document.createElement('div');d.style.cssText=`flex:1;background:${c};border-right:3px solid #081326`;$('tfill').appendChild(d)});
+$('tdelay').style.background='repeating-linear-gradient(45deg,#E5484D 0 12px,#B3262B 12px 24px)';
+
+// tracker
+const steps=[['1','VISITA'],['2','PROJETO'],['3','PEDIDO'],['4','INSTALAÇÃO'],['5','VISTORIA']];
+const chips=steps.map(([n,l])=>{const d=document.createElement('div');d.className='chip';d.innerHTML=`<div class="n">${n}</div><div class="l">${l}</div><div class="ok"><svg width="22" height="22" viewBox="-12 -12 24 24"><path d="M-8 0 L-2 7 L9 -6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;$('tracker').appendChild(d);return d});
+const stepT=[[6,11],[11,16],[16,22],[22,27.5],[27.5,33]];
+const stepColor=['#8FB8FF','#FF8A00','#B9A2FF','#FFC20E','#18B26B'];
+
+// captions: [start,end,small,[big words],bigBg,bigFg]
+const caps=[
+ [0.2,3.6,'Fechou a energia solar?',['E','AGORA?'],'#FFC20E','#081326'],
+ [3.6,6,'Do contrato até a placa ligada',['SÃO','5','ETAPAS'],'#FFC20E','#081326'],
+ [6,11,'1ª etapa',['A','VISITA'],'#8FB8FF','#081326'],
+ [11,16,'2ª etapa',['O','PROJETO'],'#FF8A00','#081326'],
+ [16,22,'3ª etapa',['O','PEDIDO'],'#B9A2FF','#081326'],
+ [22,27.5,'4ª etapa',['A','INSTALAÇÃO'],'#FFC20E','#081326'],
+ [27.5,33,'5ª etapa',['A','VISTORIA'],'#18B26B','#081326'],
+ [33,37,'Somando tudo, o comum é',[],'#FFC20E','#081326'],
+ [37,41,'Se faltar documento ou precisar de obra na rede',['DEMORA','MAIS'],'#E5484D','#fff'],
+ [41,44.5,'Por isso: projeto bem feito e',['PAPELADA','CERTA'],'#FFC20E','#081326'],
+];
+const subs={6:'A gente mede o telhado, vê onde bate sombra e confere o padrão de entrada.',11:'Engenheiro eletricista calcula, desenha e assina a ART.',16:'A Elektro ou a CPFL analisa o pedido de conexão.',22:'Estrutura, placas, inversor e proteções no lugar.',27.5:'A distribuidora confere tudo e troca o medidor. Aí o sistema é ligado.'};
+let curCap=-1;
+function setCap(i){
+  curCap=i;const c=caps[i];
+  $('capSmall').textContent=c?c[2]:'';
+  $('capBig').innerHTML='';
+  if(c)c[3].forEach(w=>{const s=document.createElement('span');s.className='big';s.textContent=w;if(c[3].join('').length>9)s.style.fontSize='86px';s.style.background=c[4];s.style.color=c[5];$('capBig').appendChild(s)});
+  let sub=document.getElementById('sub');if(sub)sub.remove();
+  if(c&&subs[c[0]]){sub=document.createElement('div');sub.id='sub';sub.className='small';sub.style.cssText='margin-top:26px;font-size:40px;font-weight:600;color:#E3EAF5;line-height:1.25';sub.textContent=subs[c[0]];$('cap').appendChild(sub)}
+}
+
+function render(t){
+  // captions
+  let ci=caps.findIndex(c=>t>=c[0]&&t<c[1]);
+  if(ci!==curCap)setCap(ci);
+  if(ci>=0){const c=caps[ci];const a=eo(p(t,c[0],c[0]+.35)),o=1-p(t,c[1]-.25,c[1]);
+    $('cap').style.opacity=Math.min(a,o);$('capSmall').style.transform=`translateY(${(1-a)*30}px)`;
+    [...$('capBig').children].forEach((s,k)=>{const q=p(t,c[0]+.25+k*.18,c[0]+.6+k*.18);s.style.transform=`scale(${q<=0?0.01:eb(q)}) rotate(${(k%2?1:-1)*1.5}deg)`;s.style.opacity=q>0?1:0});
+    const sub=$('sub');if(sub){const q=eo(p(t,c[0]+.7,c[0]+1.1));sub.style.opacity=q;sub.style.transform=`translateY(${(1-q)*20}px)`}
+  } else $('cap').style.opacity=0;
+
+  // sun
+  $('rays').setAttribute('transform',`rotate(${t*18})`);
+  const sunIn=eb(p(t,0,.6));$('sun').setAttribute('transform',`translate(120 880) scale(${Math.max(.01,sunIn)*.85})`);
+
+  // house intro + pedido shift
+  const hin=eb(p(t,.1,.8));
+  const shift=ei(p(t,16,16.6))*(1-ei(p(t,21.4,22)));
+  const hx=540-250*shift, hs=1.1*(1-.32*shift)*Math.max(.01,hin), hy=1210+40*shift;
+  $('house').setAttribute('transform',`translate(${hx} ${hy}) scale(${hs})`);
+  $('dist').setAttribute('opacity',shift);
+  $('dist').setAttribute('transform',`translate(${810+200*(1-shift)} 1240) scale(.85)`);
+
+  // tracker
+  const trIn=t>=3.6;
+  chips.forEach((ch,i)=>{
+    const q=eb(p(t,3.9+i*.22,4.3+i*.22));
+    ch.style.transform=`scale(${q<=0?0.01:q})`;ch.style.opacity=q>0?1:0;
+    const [a,b]=stepT[i];const active=t>=a&&t<b, done=t>=b;
+    ch.style.background=active?stepColor[i]:(done?'#13284D':'#13284D');
+    ch.style.borderColor=active?'#fff':(done?'#18B26B':'#2A3F66');
+    ch.querySelector('.n').style.color=active?'#081326':(done?'#fff':'#8FA3C4');
+    ch.querySelector('.l').style.color=active?'#081326':(done?'#fff':'#C9D4E6');
+    const okq=eb(p(t,b,b+.35));ch.querySelector('.ok').style.transform=`scale(${okq<=0?0.01:okq})`;ch.querySelector('.ok').style.opacity=okq>0?1:0;
+    if(active){const pulse=1+.04*Math.sin((t-a)*6);ch.style.transform=`scale(${q*pulse})`}
+  });
+  const trOut=1-p(t,44.3,44.7);$('tracker').style.opacity=trOut;
+
+  // step 1 measure
+  const m=p(t,7,7.4)*(1-p(t,10.6,11));
+  $('measure').setAttribute('opacity',m);
+  const magA=p(t,7.6,10.4);
+  $('mag').setAttribute('opacity',Math.min(p(t,7.4,7.8),1-p(t,10.4,10.8)));
+  $('mag').setAttribute('transform',`translate(${-180+360*ei(magA)} ${-120+30*Math.sin(magA*Math.PI*2)})`);
+  $('mtxt').textContent=(9.2*eo(p(t,7.2,8.2))).toFixed(1).replace('.',',')+' m';
+
+  // step 2 blueprint
+  const bq=eb(p(t,11.3,11.9)), bo=1-p(t,15.5,15.9);
+  $('blue').setAttribute('opacity',p(t,11.3,11.5)*bo);
+  $('blue').setAttribute('transform',`translate(540 1090) scale(${Math.max(.01,bq)*(1-.1*(1-bo))})`);
+  $('bpLine').setAttribute('stroke-dashoffset',400*(1-p(t,12.3,13.3)));
+  const st=p(t,13.6,14);$('stamp').setAttribute('opacity',st>0?1:0);
+  $('stamp').setAttribute('transform',`translate(170 100) scale(${st>0?1+1.2*(1-eo(st)):1}) rotate(-12)`);
+
+  // step 3 doc fly + prazo
+  const df=p(t,17,18.6);
+  const hxD=280+0, x0=hx+0, x1=800;
+  const dx=(540-250)+ (810-290)*ei(df), dy=1150-260*Math.sin(df*Math.PI);
+  $('doc').setAttribute('opacity',df>0&&df<1?1:0);
+  $('doc').setAttribute('transform',`translate(${dx} ${dy}) rotate(${df*360})`);
+  const dc=eb(p(t,18.6,19));$('distcheck').setAttribute('opacity',dc>0?1:0);$('distcheck').setAttribute('transform',`translate(150 -250) scale(${Math.max(.01,dc)})`);
+  const pz=eo(p(t,19,19.5))*(1-p(t,21.5,21.9));$('prazo').style.opacity=pz;$('prazo').style.transform=`translateY(${(1-pz)*40}px)`;
+
+  // step 4 panels
+  panels.forEach((pn,i)=>{const q=eb(p(t,22.6+i*.28,22.9+i*.28));pn.g.setAttribute('opacity',q>0?1:0);pn.g.setAttribute('transform',`translate(${pn.x} ${pn.y}) scale(${Math.max(.01,q)}) translate(${-pn.x} ${-pn.y})`)});
+  $('inverter').setAttribute('opacity',p(t,25.6,25.9));
+  const off=p(t,26,26.3)*(1-p(t,30.2,30.4));$('tagOff').style.opacity=off;
+
+  // step 5 meter swap + on
+  const sw=p(t,29,29.5);$('meterOld').setAttribute('opacity',1-sw);$('meterNew').setAttribute('opacity',sw);
+  const on=eb(p(t,30.4,30.8));$('tagOn').style.opacity=on>0?1:0;$('tagOn').style.transform=`scale(${Math.max(.01,on)})`;
+  const g=p(t,30.4,31)*(1-p(t,44.2,44.6));$('glow').style.opacity=g*(.75+.25*Math.sin(t*5));
+  $('wire').setAttribute('stroke',t>30.4?'#FFC20E':'#0A1222');
+  if(t>33)$('tagOn').style.opacity=1-p(t,33,33.4);
+
+  // time bar
+  const tb=eo(p(t,33.2,33.6))*(1-p(t,44.3,44.7));$('time').style.opacity=tb;$('time').style.transform=`translateY(${(1-tb)*40}px)`;
+  const fill=ei(p(t,33.6,35.6));$('tfill').style.width=(fill*80)+'%';
+  const tt=eb(p(t,35.6,36));$('ttxt').style.transform=`scale(${Math.max(.01,tt)})`;$('ttxt').style.transformOrigin='0 50%';
+  const dl=ei(p(t,37.6,38.6));$('tdelay').style.left='80%';$('tdelay').style.width=(dl*20)+'%';
+  $('tnote').textContent=t>=37.6?'+ atraso':'em média';$('tnote').style.color=t>=37.6?'#FF7A7E':'#C9D4E6';
+  const w1=eb(p(t,38,38.4))*(1-p(t,40.6,41)),w2=eb(p(t,38.3,38.7))*(1-p(t,40.6,41));
+  $('warn1').style.opacity=w1>0?Math.min(1,w1):0;$('warn1').style.transform=`scale(${Math.max(.01,w1)})`;
+  $('warn2').style.opacity=w2>0?Math.min(1,w2):0;$('warn2').style.transform=`scale(${Math.max(.01,w2)})`;
+
+  // CTA
+  const c=ei(p(t,44.5,45.1));$('cta').style.opacity=c;
+  [['cta1',45.1],['cta2',45.5],['cta3',46]].forEach(([id,s])=>{const q=eb(p(t,s,s+.4));$(id).style.opacity=q>0?Math.min(1,q):0;$(id).style.transform=`scale(${Math.max(.01,q)})`});
+  const pulse=t>46.5?1+.035*Math.sin((t-46.5)*5):1;$('cta2').style.transform+=` scale(${pulse})`;
+}
+window.render=render;window.DURATION=50;
+render(0);
+</script>
+</body></html>

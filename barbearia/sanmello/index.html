@@ -4,141 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>San Mello Barbearia</title>
-<meta name="theme-color" content="#08080a">
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="description" content="San Mello Barbearia: corte, barba e uma mesa de sinuca no meio do salão.">
+<meta name="theme-color" content="#060606">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--preto:#08080a;--bloco:#131317;--giz:#efece6;--fumo:#a5a3a0;--neon:#4d86ff;--porta:#c4562c;--g:max(5vw,18px,calc((100vw - 1240px)/2))}
+:root{color-scheme:dark;--preto:#060606;--giz:#f3efe8;--fumo:#aaa59d;--fio:#2a2826;--porta:#d2561f;--g:max(5vw,20px,calc((100vw - 1280px)/2))}
 *{box-sizing:border-box;margin:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--preto);color:var(--giz);font:400 18px/1.5 "Alegreya Sans","Gill Sans",sans-serif;overflow-x:clip}
-img{display:block;max-width:100%}a{color:inherit}
-h2{font:400 clamp(34px,5vw,60px)/1.05 Marcellus,Optima,serif;text-wrap:balance}
-:focus-visible{outline:2px solid #bcd3ff;outline-offset:4px}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;background:var(--porta);color:#fff;font-weight:700;font-size:18px;text-decoration:none;transition:background .2s}
-.btn:hover{background:#dc6a3c}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--preto);color:var(--giz);font:400 18px/1.6 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;text-transform:uppercase;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(50px,6.4vw,100px)}h2{font-size:clamp(40px,4.8vw,72px)}
+p{max-width:32em;text-wrap:pretty}
+:focus-visible{outline:2px solid var(--giz);outline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;white-space:nowrap;font-weight:600;text-decoration:none;background:var(--porta);color:#fff;border:1px solid var(--porta);transition:.2s}
+.btn:hover{background:#ea6a30;border-color:#ea6a30}
+.btn.vazado{background:none;border-color:#6b665f}.btn.vazado:hover{background:var(--giz);color:#000;border-color:var(--giz)}
 
-nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;align-items:center;gap:30px;padding:12px var(--g);transition:background .3s}
-nav.cheia{background:#08080af2}
-nav img{width:112px}nav .lnk{margin-left:auto;display:flex;gap:28px}
-nav .lnk a{text-decoration:none;padding:10px 0}nav .lnk a:hover{color:#bcd3ff}
-nav .btn{min-height:44px;padding:0 20px;font-size:16px}
+nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;align-items:center;gap:34px;padding:14px var(--g);transition:background .3s}
+nav.cheia{background:#060606f5}
+nav img{width:118px;height:auto}nav div{margin-left:auto;display:flex;gap:32px}
+nav div a{text-decoration:none;padding:10px 0}nav div a:hover{color:#ff9a66}
+nav .btn{min-height:44px;padding:0 22px;font-size:16px}
 
-/* entrada */
-.entrada{position:relative;height:100svh;min-height:640px;max-height:1100px;overflow:hidden;--v:min(300px,64vw,40svh);--chao:11svh}
-.entrada canvas{position:absolute;inset:0;width:100%;height:100%}
-#luz{animation:liga 2.4s linear both}
-.neon{position:absolute;left:50%;top:clamp(74px,10svh,110px);width:min(520px,86vw,62svh);translate:-50%;overflow:visible;animation:liga 2.4s linear both}
-.neon path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-@keyframes liga{0%,14%{opacity:.08}15%,18%{opacity:.9}19%,34%{opacity:.12}35%,38%{opacity:1}39%,46%{opacity:.3}47%,100%{opacity:1}}
-.chao{position:absolute;inset:auto 0 0;height:var(--chao);background:linear-gradient(#17110d,#0a0807)}
-.facho{position:absolute;left:50%;bottom:0;translate:-50%;height:var(--chao);width:calc(var(--v)*2.1);background:linear-gradient(#d98f4a99,#d98f4a1a);clip-path:polygon(26% 0,74% 0,100% 100%,0 100%)}
-.vao{position:absolute;left:50%;bottom:var(--chao);translate:-50%;width:var(--v);aspect-ratio:3/4;border:9px solid #050506;border-bottom:0;box-shadow:0 0 0 1px #26262c,0 0 90px #d98f4a40;perspective:1100px;background:#000}
-.vao{overflow:visible}.vao .foto{position:absolute;inset:0;overflow:hidden}.vao .foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.2);transform-origin:0 100%}
-.folha{position:absolute;inset:0;transform-origin:0 50%;transform:rotateY(-112deg);animation:abre 1.8s 1.5s cubic-bezier(.5,0,.2,1) backwards;
- background:repeating-linear-gradient(90deg,#0004 0 2px,#fff1 2px 3px,transparent 3px 34px),linear-gradient(90deg,#8f3a1b,#c4562c 60%,#a5451f)}
-.folha::after{content:"";position:absolute;right:16px;top:32%;height:36%;width:7px;border-radius:4px;background:linear-gradient(90deg,#222,#999,#222)}
-@keyframes abre{from{transform:rotateY(0)}}
-.fala{position:absolute;bottom:calc(var(--chao) + 34px);width:min(300px,calc(50vw - var(--v)/2 - var(--g) - 60px))}
-.fala p{font:400 clamp(24px,2.3vw,34px)/1.15 Marcellus,Optima,serif}
-.f1{left:var(--g)}.f2{right:var(--g);text-align:right}.f2 .btn{margin-top:18px}
+.capa{position:relative;height:100svh;min-height:620px;max-height:1080px;overflow:hidden}
+.capa>img{position:absolute;right:0;top:0;width:max(72vw,calc(100svh*1.1));max-width:86vw;object-position:60% 30%;
+ -webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(#060606b3,transparent 16%,transparent 72%,#060606)}
+.capa .txt{position:absolute;z-index:1;left:var(--g);bottom:clamp(50px,11svh,120px);width:min(560px,44vw)}
+.capa p{margin:22px 0 32px;font-size:20px;color:#d8d3ca;text-wrap:balance}
+.bts{display:flex;flex-wrap:wrap;gap:12px}
 
-.faixa{padding:clamp(64px,9vw,130px) var(--g)}
-.miolo{max-width:1240px;margin:auto}
+.duo{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.duo .foto{height:clamp(480px,52vw,820px);overflow:hidden}
+.duo .txt{align-self:center;padding:60px var(--g) 60px clamp(32px,6vw,100px)}
+.duo.inv .txt{order:-1;padding:60px clamp(32px,6vw,100px) 60px var(--g)}
+.duo p{color:var(--fumo);margin-top:24px}.duo p+p{margin-top:14px}
 
-/* casa */
-.casa h2{max-width:12em}
-.casa .topo{display:grid;grid-template-columns:1.2fr 1fr;gap:24px 60px;align-items:end;margin-bottom:clamp(30px,4vw,54px)}
-.casa .topo p{color:var(--fumo);max-width:32em}
-.fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.fotos div{display:grid;gap:14px;align-content:start}
-.fotos div:nth-child(2){margin-top:56px}
-figure{position:relative}figure img{width:100%}
-figcaption{padding-top:8px;color:var(--fumo);font-size:16px}
+.faixa{padding:clamp(76px,9vw,140px) var(--g)}
+.menu{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--fio);border-width:1px 0 1px 1px;margin-top:46px}
+.menu div{padding:30px 24px 38px;border-right:1px solid var(--fio)}
+.menu h3{font-size:30px}.menu p{color:var(--fumo);font-size:17px;line-height:1.5;margin-top:12px}
 
-/* serviços */
-.serv{background:var(--bloco)}
-.serv .miolo{display:grid;grid-template-columns:1fr min(400px,38%);gap:clamp(30px,6vw,90px);align-items:center}
-.serv ul{list-style:none;padding:0;margin-top:34px}
-.serv li{border-top:1px solid #2c2c33}.serv li:last-child{border-bottom:1px solid #2c2c33}
-.serv button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:16px 0;font:400 clamp(26px,3.4vw,42px)/1.15 Marcellus,Optima,serif;color:#87858a;transition:color .2s,padding .25s}
-.serv button small{display:block;font:400 17px/1.4 "Alegreya Sans",sans-serif;color:var(--fumo);margin-top:4px}
-.serv button:hover{color:var(--giz)}.serv button[aria-pressed=true]{color:var(--giz);padding-left:16px}
-.serv button:focus-visible{outline:2px solid #bcd3ff}
-.palco{position:relative;aspect-ratio:3/4;background:#000;box-shadow:0 0 80px #4d86ff2e}
-.palco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}.palco img.on{opacity:1}
+.mesa{position:relative;height:clamp(420px,56vw,800px);overflow:hidden}
+.mesa img{object-position:50% 62%}
+.mesa::after{content:"";position:absolute;inset:0;background:linear-gradient(#060606,transparent 22%,transparent 45%,#060606f2)}
+.mesa h2{position:absolute;z-index:1;left:var(--g);right:var(--g);bottom:clamp(30px,5vw,70px);max-width:11em}
 
-/* cortes */
-.parede{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:40px}
-.parede img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.cortes{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:46px}
+.cortes img{aspect-ratio:3/4;height:auto;filter:grayscale(1) contrast(1.08);transition:filter .35s}.cortes img:hover{filter:none}
 
-/* quem */
-.quem .miolo{display:grid;grid-template-columns:min(400px,34%) 1fr min(300px,26%);gap:clamp(24px,4vw,60px);align-items:end}
-.quem p{color:var(--fumo);margin-top:14px;max-width:26em}
-.quem{padding-top:0}
-
-/* porta */
-.fim{background:repeating-linear-gradient(90deg,#0003 0 3px,#ffffff14 3px 4px,transparent 4px clamp(46px,6vw,84px)),linear-gradient(100deg,#a5451f,var(--porta) 45%,#a9481f)}
-.fim .miolo{display:grid;grid-template-columns:1.1fr 1fr;gap:40px 70px;align-items:end}
-.fim h2{font-size:clamp(42px,7vw,88px)}
-.fim .btn{background:var(--preto);margin-top:30px}.fim .btn:hover{background:#26262c}
-dl{display:grid;grid-template-columns:auto 1fr;gap:14px 26px;font-size:20px;color:#fff}dt{font-weight:700}
-footer{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;padding:44px var(--g);color:var(--fumo)}
-footer img{width:190px}footer a{padding:10px 0}
+.fim{background:var(--giz);color:#111}
+.fim .btn{margin:30px 0 36px}
+dl{border-top:1px solid #cfc8bd}dl div{display:grid;grid-template-columns:7em 1fr;padding:14px 0;border-bottom:1px solid #cfc8bd}dt{font-weight:600}
+footer{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px 40px;padding:34px var(--g);color:var(--fumo);font-size:16px}footer a{padding:8px 0}
 
 @media(max-width:820px){
- nav .lnk{display:none}nav .btn{margin-left:auto}
- .entrada{--v:min(66vw,38svh);--chao:27svh}
- .neon{top:84px}
- .facho{width:calc(var(--v)*1.5)}
- .fala{left:var(--g);right:var(--g);width:auto;text-align:center}
- .f1{bottom:calc(var(--chao) - 86px)}.f1 p{font-size:25px;text-shadow:0 1px 12px #000}.f2{bottom:26px}.f2 p{display:none}.f2 .btn{margin:0;width:100%;justify-content:center}
- .casa .topo,.serv .miolo,.fim .miolo{grid-template-columns:1fr}
- .fotos{grid-template-columns:1fr 1fr;gap:8px}.fotos div{gap:8px}.fotos div:nth-child(2){margin-top:34px}.fotos div:nth-child(3){grid-column:1/-1;grid-template-columns:1fr 1fr}
- .palco{order:-1;width:100%;max-width:400px;margin:auto}
- .parede{grid-template-columns:repeat(2,1fr)}
- .quem .miolo{grid-template-columns:1fr 1fr}.quem .txt{grid-column:1/-1;grid-row:1}
+ nav div{display:none}nav .btn{margin-left:auto}
+ .capa{height:auto;min-height:0;max-height:none;padding:66px 0 44px}
+ .capa>img{position:static;width:100%;max-width:none;height:56svh;object-position:44% 0;-webkit-mask:linear-gradient(#000 66%,transparent);mask:linear-gradient(#000 66%,transparent)}
+ .capa::after{display:none}
+ .capa .txt{position:relative;left:auto;bottom:auto;width:auto;margin:-74px var(--g) 0}
+ .capa p{margin:16px 0 24px;font-size:18px}.bts .btn{flex:1 1 150px;padding:0 14px}
+ .duo{grid-template-columns:1fr}.duo .foto{height:112vw}
+ .duo .txt,.duo.inv .txt{order:0;padding:40px var(--g) 64px}
+ .menu{grid-template-columns:1fr;border-width:1px 0 0}.menu div{border:0;border-bottom:1px solid var(--fio);padding:20px 0}.menu p{margin-top:4px}
+ .mesa{height:120vw}
+ .cortes{grid-template-columns:1fr 1fr;margin-inline:calc(var(--g)*-1)}.cortes img{filter:none}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <nav id="nav"><a href="#topo"><img src="fotos/logo.png" alt="San Mello Barbearia"></a>
- <div class="lnk"><a href="#casa">A casa</a><a href="#servicos">Serviços</a><a href="#cortes">Cortes</a></div>
+ <div><a href="#casa">A casa</a><a href="#servicos">Serviços</a><a href="#cortes">Cortes</a><a href="#agendar">Contato</a></div>
  <a class="btn" data-agendar href="#agendar">Agendar</a></nav>
 
-<header class="entrada" id="topo">
- <canvas id="escuro" aria-hidden="true"></canvas><canvas id="luz" aria-hidden="true"></canvas>
- <h1><svg class="neon" id="neon" viewBox="6 0 244 122" role="img" aria-label="San Mello Barbearia"></svg></h1>
- <div class="chao"></div><div class="facho"></div>
- <div class="vao"><div class="foto"><img src="fotos/risada.jpg" alt="Cliente rindo na cadeira enquanto o barbeiro finaliza o corte"></div><div class="folha"></div></div>
- <div class="fala f1"><p>Entra, a cadeira é&nbsp;sua.</p></div>
- <div class="fala f2"><p>Corte, barba e uma partida de sinuca.</p><a class="btn" data-agendar href="#agendar">Agendar horário</a></div>
+<header class="capa" id="topo">
+ <img src="fotos/g-fachada.jpg" alt="Fachada da San Mello à noite, com o letreiro aceso e a porta de madeira iluminada">
+ <div class="txt"><h1>Barbearia para ir sem pressa</h1><p>Corte, barba e uma mesa de sinuca no meio do salão.</p>
+ <div class="bts"><a class="btn" data-agendar href="#agendar">Agendar horário</a><a class="btn vazado" href="#servicos">Ver serviços</a></div></div>
 </header>
 
 <main>
-<section class="faixa casa" id="casa"><div class="miolo">
- <div class="topo"><h2>Você vem pelo corte e fica pela sinuca</h2><p>Mesa no meio do salão, luz baixa, parede preta e gente boa. A San Mello foi feita para você não olhar o relógio.</p></div>
- <div class="fotos">
-  <div><figure><img src="fotos/fachada.jpg" alt="Fachada da San Mello à noite, com porta de madeira iluminada"><figcaption>A fachada à noite</figcaption></figure><figure><img src="fotos/espelho.jpg" alt="Barbeiro cortando o cabelo de um cliente em frente ao espelho"></figure></div>
-  <div><figure><img src="fotos/sinuca.jpg" alt="Grupo de amigos comemorando em volta da mesa de sinuca"><figcaption>A mesa de sinuca</figcaption></figure><figure><img src="fotos/relogio.jpg" alt="Relógio de estação na parede, em preto e branco"></figure></div>
-  <div><figure><img src="fotos/salao.jpg" alt="Salão com cadeiras de barbeiro e piso de madeira"><figcaption>O salão</figcaption></figure><figure><img src="fotos/neon.jpg" alt="Turma reunida na porta, embaixo do neon San Mello"></figure></div>
- </div></div></section>
+<section class="duo" id="casa">
+ <div class="foto"><img src="fotos/g-risada.jpg" alt="Cliente rindo na cadeira enquanto o barbeiro finaliza o corte" style="object-position:20% 100%"></div>
+ <div class="txt"><h2>Aqui a conversa é parte do serviço</h2><p>Você senta, a gente entende o que você quer e faz com calma.</p><p>Antes ou depois, tem sinuca, poltrona e gente boa para trocar ideia.</p></div>
+</section>
+<section class="duo inv">
+ <div class="foto"><img src="fotos/g-espelho.jpg" alt="Barbeiro da San Mello cortando o cabelo de um cliente" style="object-position:60% 50%"></div>
+ <div class="txt"><h2>Tesoura na mão, olho no detalhe</h2><p>Do social ao degradê, com barba alinhada e acabamento limpo.</p><div class="bts" style="margin-top:30px"><a class="btn vazado" href="#cortes">Ver os cortes</a></div></div>
+</section>
 
-<section class="faixa serv" id="servicos"><div class="miolo">
- <div><h2>O que a gente faz</h2><ul id="lista"></ul></div><div class="palco" id="palco"></div></div></section>
+<section class="faixa" id="servicos"><h2>Serviços</h2><div class="menu" id="menu"></div></section>
 
-<section class="faixa" id="cortes"><div class="miolo"><h2>Saíram daqui assim</h2><div class="parede" id="parede"></div></div></section>
+<section class="mesa"><img src="fotos/g-sinuca.jpg" alt="Amigos comemorando em volta da mesa de sinuca da San Mello"><h2>Depois do corte, uma partida</h2></section>
 
-<section class="faixa quem"><div class="miolo">
- <img src="fotos/adolfo.jpg" alt="Adolfo Ranbert com a máquina na mão">
- <div class="txt"><h2>Adolfo Ranbert</h2><p>Barbeiro da San Mello.</p></div>
- <img src="fotos/corte.jpg" alt="Adolfo cortando o cabelo de um cliente"></div></section>
+<section class="faixa" id="cortes"><h2>Cortes da casa</h2><div class="cortes" id="lista"></div></section>
 
-<section class="faixa fim" id="agendar"><div class="miolo">
- <div><h2>A porta está aberta</h2><a class="btn" data-agendar data-longo href="#">Agendar</a></div>
- <dl><dt>Endereço</dt><dd id="end"></dd><dt>Horário</dt><dd id="hor"></dd><dt>WhatsApp</dt><dd id="zap"></dd></dl></div></section>
+<section class="duo fim" id="agendar">
+ <div class="foto"><img src="fotos/g-salao.jpg" alt="Salão da San Mello, com as cadeiras de barbeiro e piso de madeira" style="object-position:48% 50%"></div>
+ <div class="txt"><h2>Marque seu horário</h2><a class="btn" data-agendar data-longo href="#">Agendar</a>
+ <dl><div><dt>Endereço</dt><dd id="end"></dd></div><div><dt>Horário</dt><dd id="hor"></dd></div><div><dt>WhatsApp</dt><dd id="zap"></dd></div></dl></div>
+</section>
 </main>
-<footer><img src="fotos/logo.png" alt="San Mello Barbearia"><a href="https://www.instagram.com/barbeariasanmello/">@barbeariasanmello</a></footer>
+<footer><img src="fotos/logo.png" alt="San Mello Barbearia" style="width:130px;height:auto"><a href="https://www.instagram.com/barbeariasanmello/">@barbeariasanmello</a></footer>
 
 <script>
 {
@@ -148,12 +118,12 @@ const CASA={
  endereco:"",
  horario:""
 };
-const SERVICOS=[ // nome, descrição, foto
- ["Corte","Do clássico ao degradê","fade"],
- ["Barba","Desenho, acabamento e contorno","barba"],
- ["Cuidado com a pele","Tratamento facial na cadeira","pele"],
- ["Dia do noivo","O noivo e os padrinhos, com a casa e a sinuca","noivo"],
- ["Corte infantil","Com capa de bichinho para os pequenos","salao"]
+const SERVICOS=[ // nome, descrição
+ ["Corte","Tesoura ou máquina, do clássico ao degradê."],
+ ["Barba","Desenho, contorno e acabamento."],
+ ["Pele","Cuidado facial feito na própria cadeira."],
+ ["Infantil","Capa de bichinho e paciência com os pequenos."],
+ ["Dia do noivo","O noivo, os padrinhos e a sinuca."]
 ];
 const CORTES=["mullet","c8","c5","c9","c4","c3","c2","c7","c10","c1"];
 // ─────────────────────────
@@ -163,55 +133,9 @@ document.querySelectorAll("[data-agendar]").forEach(a=>{
  a.href=CASA.whatsapp?`https://wa.me/${CASA.whatsapp}?text=${encodeURIComponent("Oi! Quero agendar um horário na San Mello.")}`:"https://www.instagram.com/barbeariasanmello/";
  if("longo" in a.dataset)a.textContent=CASA.whatsapp?"Agendar no WhatsApp":"Agendar pelo Instagram";
 });
-
-$("#lista").innerHTML=SERVICOS.map((s,i)=>`<li><button type="button" aria-pressed="${!i}">${s[0]}<small>${s[1]}</small></button></li>`).join("");
-$("#palco").innerHTML=SERVICOS.map((s,i)=>`<img src="fotos/${s[2]}.jpg" alt="${s[0]}" class="${i?"":"on"}">`).join("");
-const bs=[...document.querySelectorAll("#lista button")],fs=[...document.querySelectorAll("#palco img")];
-bs.forEach((b,i)=>["click","mouseenter","focus"].forEach(e=>b.addEventListener(e,()=>bs.forEach((x,j)=>{x.setAttribute("aria-pressed",i==j);fs[j].classList.toggle("on",i==j)}))));
-$("#parede").innerHTML=CORTES.map(c=>`<img loading="lazy" src="fotos/${c}.jpg" alt="Corte feito na San Mello">`).join("");
-
-// neon: traçado em cima do letreiro real da barbearia
-const T=[
- [42,26,40,14,30,7,20,12,17,23,23,36,33,47,41,58,42,70,36,78,26,80,16,76,13,67,19,58,30,54,42,53,50,51],
- [70,48,63,42,55,46,48,57,46,69,49,79,56,82,63,77,69,67,72,56,70,48,72,58,68,71,69,80,75,83,80,76,83,62,84,46,86,64,85,84,87,71,92,57,99,53,103,59,102,73,103,84,107,87,111,81,116,64],
- [134,26,131,46,128,70,127,86,130,91,134,83,136,62,140,46,145,43,148,51,147,68,147,79,150,81,153,72,156,54,161,49,165,55,164,70,161,85,162,96,167,99,174,92,183,84,190,74,189,66,183,66,177,73,173,85,176,96,183,101,190,95,197,80,205,62,207,48,202,42,197,50,194,70,194,90,198,102,204,98,211,82,219,62,221,49,216,45,211,54,208,72,207,92,212,104,217,100,222,87,227,77],
- [230,79,225,86,224,95,228,101,234,98,237,88,235,80,230,79],
- [226,78,221,90,223,101,229,105,235,101,242,88]];
-const curva=p=>{const n=p.length/2,q=i=>{i=Math.max(0,Math.min(n-1,i));return[p[2*i],p[2*i+1]]};let d=`M${q(0)}`;
- for(let i=0;i<n-1;i++){const[a,b,c,e]=[q(i-1),q(i),q(i+1),q(i+2)],k=6;d+=`C${b[0]+(c[0]-a[0])/k} ${b[1]+(c[1]-a[1])/k} ${c[0]-(e[0]-b[0])/k} ${c[1]-(e[1]-b[1])/k} ${c[0]} ${c[1]}`}return d};
-const tubo=T.map(curva).join("");
-$("#neon").innerHTML=`<defs><filter id="b1" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="9"/></filter><filter id="b2" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="2.4"/></filter></defs>
-<g transform="rotate(-5 128 60)"><path d="${tubo}" stroke="#1f55ff" stroke-width="13" opacity=".7" filter="url(#b1)"/><path d="${tubo}" stroke="#2f6dff" stroke-width="8" filter="url(#b2)"/><path d="${tubo}" stroke="#8fc0ff" stroke-width="4.6"/><path d="${tubo}" stroke="#f4fbff" stroke-width="2.6"/></g>`;
-
-// parede de blocos: uma camada apagada, outra iluminada pelo neon e pela porta
-const desenha=()=>{
- const E=$(".entrada"),W=E.clientWidth,H=E.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
- const caixa=s=>{const r=$(s).getBoundingClientRect(),o=E.getBoundingClientRect();return{x:r.left-o.left+r.width/2,y:r.top-o.top+r.height/2,w:r.width,h:r.height}};
- const N=caixa("#neon"),P=caixa(".vao");
- let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
- const cx=["#escuro","#luz"].map(i=>{const c=$(i);c.width=W*dpr;c.height=H*dpr;const g=c.getContext("2d");g.scale(dpr,dpr);return g});
- cx[0].fillStyle="#050506";cx[0].fillRect(0,0,W,H);
- const u=W<820?25:34,cols=Math.ceil(W/u)+1,lin=Math.ceil(H/u)+1,uso=new Set(),formas=[[2,2],[3,2],[2,1],[1,2],[3,1],[2,3],[1,1]];
- const cabe=(x,y,a,b)=>{for(let i=0;i<a;i++)for(let j=0;j<b;j++)if(x+i>=cols||y+j>=lin||uso.has((x+i)+","+(y+j)))return false;return true};
- for(let y=0;y<lin;y++)for(let x=0;x<cols;x++){
-  if(uso.has(x+","+y))continue;
-  const ops=formas.filter(f=>cabe(x,y,...f)),[a,b]=ops[Math.floor(rnd()**1.5*ops.length)];
-  for(let i=0;i<a;i++)for(let j=0;j<b;j++)uso.add((x+i)+","+(y+j));
-  const X=x*u+1.5,Y=y*u+1.5,w=a*u-3,h=b*u-3,z=.35+rnd()*.65,mx=X+w/2,my=Y+h/2;
-  const g=cx[0],v=14+z*9;g.fillStyle=`rgb(${v},${v},${v+3})`;g.fillRect(X,Y,w,h);
-  g.fillStyle="#ffffff12";g.fillRect(X,Y,w,1.5);g.fillStyle="#0009";g.fillRect(X,Y+h-3*z,w,3*z);
-  const L=cx[1],brilho=(F,cor,raio,forca)=>{
-   const dx=(mx-F.x)/(F.w/2+raio),dy=(my-F.y)/(F.h/2+raio),I=forca*z*Math.max(0,1-Math.hypot(dx,dy))**1.6;if(I<.01)return;
-   const an=Math.atan2(F.y-my,F.x-mx),r=Math.hypot(w,h)/2,gr=L.createLinearGradient(mx+Math.cos(an)*r,my+Math.sin(an)*r,mx-Math.cos(an)*r,my-Math.sin(an)*r);
-   gr.addColorStop(0,`rgba(${cor},${I})`);gr.addColorStop(1,`rgba(${cor},${I*.35})`);L.fillStyle=gr;L.fillRect(X,Y,w,h);
-   L.fillStyle=`rgba(${cor},${Math.min(1,I*1.5)})`;
-   if(my>F.y)L.fillRect(X,Y,w,2);else L.fillRect(X,Y+h-2,w,2);
-   if(mx>F.x)L.fillRect(X,Y,2,h);else L.fillRect(X+w-2,Y,2,h)};
-  brilho(N,"62,112,255",Math.max(300,W*.3),.72);brilho(P,"224,140,70",170,.3);
- }
-};
-desenha();let t,lw=innerWidth;addEventListener("resize",()=>{if(innerWidth==lw&&innerWidth<820)return;lw=innerWidth;clearTimeout(t);t=setTimeout(desenha,120)});
-const rola=()=>$("#nav").classList.toggle("cheia",scrollY>innerHeight*.6);addEventListener("scroll",rola,{passive:true});rola();
+$("#menu").innerHTML=SERVICOS.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+$("#lista").innerHTML=CORTES.map(c=>`<img loading="lazy" src="fotos/${c}.jpg" alt="Corte feito na San Mello">`).join("");
+const rola=()=>$("#nav").classList.toggle("cheia",scrollY>innerHeight*.5);addEventListener("scroll",rola,{passive:true});rola();
 }
 </script>
 </body>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navalha Negra Barbearia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--preto:#050505;--card:#0d0d0d;--linha:#222;--texto:#eee;--cinza:#8a8a8a;--ouro:#c9a45c}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--preto);color:var(--texto);font:300 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,.num{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:.95}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;background:#050505d9;backdrop-filter:blur(8px);border-bottom:1px solid var(--linha);z-index:2}
+.logo{letter-spacing:.35em;font-weight:600;font-size:13px}
+.btn{display:inline-block;border:1px solid var(--ouro);color:var(--ouro);padding:12px 26px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;transition:.25s}
+.btn:hover,.btn.cheio{background:var(--ouro);color:#000}
+.hero{overflow:hidden;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px 6vw 60px;position:relative;background:radial-gradient(ellipse 55% 60% at 75% 40%,#1d1a14 0,transparent 70%)}
+.hero svg{position:absolute;right:6vw;top:50%;transform:translateY(-50%);width:min(34vw,430px);opacity:.55}
+.sobre{color:var(--ouro);letter-spacing:.45em;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(64px,13vw,190px);margin:18px 0 26px;position:relative;z-index:1}
+h1 span{color:transparent;-webkit-text-stroke:1.5px #eee}
+.hero p.lead{max-width:420px;color:var(--cinza);margin-bottom:34px;position:relative;z-index:1}
+.acoes{display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
+.faixa{border-block:1px solid var(--linha);overflow:hidden;white-space:nowrap;padding:18px 0}
+.faixa div{display:inline-block;animation:corre 28s linear infinite;font:22px Anton,Impact,sans-serif;letter-spacing:.2em;color:#555}
+@keyframes corre{to{transform:translateX(-50%)}}
+section{padding:110px 6vw}
+h2{font-size:clamp(42px,7vw,92px);margin-bottom:50px}
+.linha{display:grid;grid-template-columns:70px 1fr auto;gap:20px;align-items:center;padding:28px 0;border-top:1px solid var(--linha);transition:.25s}
+.linha:hover{padding-left:18px;background:var(--card)}
+.linha b{font:clamp(22px,3vw,36px) Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400}
+.linha small{display:block;font:300 14px Inter,system-ui,sans-serif;color:var(--cinza);text-transform:none}
+.num{color:#444;font-size:20px}
+.preco{color:var(--ouro);font:30px Anton,Impact,sans-serif;white-space:nowrap}
+.final{text-align:center;border-top:1px solid var(--linha);background:radial-gradient(ellipse at 50% 100%,#1d1a14,transparent 65%)}
+.final p{color:var(--cinza);margin-bottom:34px}
+footer{padding:30px 6vw;border-top:1px solid var(--linha);color:#555;font-size:13px}
+@media(max-width:700px){.hero svg{opacity:.15;width:80vw;right:-10vw}.linha{grid-template-columns:40px 1fr auto;gap:12px}nav .btn{padding:8px 14px}section{padding:80px 6vw}}
+@media(prefers-reduced-motion:reduce){.faixa div{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><a href="#topo" class="logo">NAVALHA NEGRA</a><a class="btn zap" href="#agendar">Agendar</a></nav>
+
+<header class="hero" id="topo">
+  <svg viewBox="0 0 200 320" fill="none" stroke="#c9a45c" stroke-width="1.2" aria-hidden="true">
+    <rect x="62" y="40" width="76" height="240" rx="6"/><rect x="52" y="22" width="96" height="18" rx="4"/><rect x="52" y="280" width="96" height="18" rx="4"/>
+    <circle cx="100" cy="13" r="9"/><circle cx="100" cy="307" r="9"/>
+    <path d="M62 90L138 46M62 130L138 86M62 170L138 126M62 210L138 166M62 250L138 206M70 280L138 246" stroke-width="9"/>
+  </svg>
+  <p class="sobre">Barbearia · Desde 2026</p>
+  <h1>Corte<br><span>afiado.</span><br>Sem pressa.</h1>
+  <p class="lead">Cabelo e barba no padrão de quem não aceita mais ou menos. Hora marcada, sem fila.</p>
+  <div class="acoes"><a class="btn cheio zap" href="#agendar">Agendar horário</a><a class="btn" href="#servicos">Ver serviços</a></div>
+</header>
+
+<div class="faixa" aria-hidden="true"><div>CORTE ✦ BARBA ✦ NAVALHA ✦ TOALHA QUENTE ✦ PIGMENTAÇÃO ✦ CORTE ✦ BARBA ✦ NAVALHA ✦ TOALHA QUENTE ✦ PIGMENTAÇÃO ✦ </div></div>
+
+<section id="servicos">
+  <h2>Serviços</h2>
+  <div class="linha"><span class="num">01</span><b>Corte<small>Tesoura ou máquina, com acabamento</small></b><span class="preco">R$ 50</span></div>
+  <div class="linha"><span class="num">02</span><b>Barba<small>Toalha quente e navalha</small></b><span class="preco">R$ 40</span></div>
+  <div class="linha"><span class="num">03</span><b>Corte + Barba<small>O serviço completo</small></b><span class="preco">R$ 80</span></div>
+  <div class="linha"><span class="num">04</span><b>Pigmentação<small>Cabelo ou barba</small></b><span class="preco">R$ 35</span></div>
+</section>
+
+<section class="final" id="agendar">
+  <h2>Sua cadeira<br>está esperando</h2>
+  <p>Terça a sábado, das 9h às 20h · Rua Exemplo, 123</p>
+  <a class="btn cheio zap" href="#agendar">Chamar no WhatsApp</a>
+</section>
+<footer>© Navalha Negra Barbearia</footer>
+
+<script>
+// Coloque aqui o número com DDI e DDD, só dígitos. Ex.: 55 + DDD + número
+const WHATSAPP = "";
+if (WHATSAPP) document.querySelectorAll(".zap").forEach(a => {
+  a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Quero agendar um horário");
+  a.target = "_blank"; a.rel = "noopener";
+});
+</script>
+</body>
+</html>
